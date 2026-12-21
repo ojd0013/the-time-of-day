@@ -1,16 +1,50 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Time of Daye</title><link rel="stylesheet" href="style.css"></head><body>
-<h1>The Time of Daye</h1>
-<p>Drifted from someone who mattered? Sort out your side, then write one honest message that you send yourself.</p>
-<p><a href="chat.html">Start the chat</a>, or copy the prompt below into an AI chat you already use.</p>
-<h2>Before you write</h2>
-<ul>
-<li>If they blocked you or asked for no contact, don't reach out.</li>
-<li>Name what you did, without excuses.</li>
-<li>Send one short message. They're free to say no or not reply.</li>
-</ul>
-<h2>Prompt to copy</h2>
+<title>The Time of Daye</title>
+<meta name="description" content="Drifted from someone who mattered? Sort out your side, then write one honest message that you send yourself.">
+<meta name="theme-color" content="#f5f2ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 20a8 8 0 0 1 16 0z' fill='%23b5552f'/%3E%3Cpath d='M4 23h24M9 27h14' stroke='%231f1d1a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html" aria-label="The Time of Daye, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="sky"><rect width="32" height="20"/></clipPath></defs><g clip-path="url(#sky)"><circle class="sun" cx="16" cy="20" r="8" fill="#b5552f"/></g><path d="M4 23h24M9 27h14" stroke="#1f1d1a" stroke-width="1.6" stroke-linecap="round"/></svg>
+    The Time of Daye
+  </a>
+  <nav><a href="chat.html">Chat</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow reveal">A guide to reaching out</div>
+    <h1 class="reveal d1">Drifted from someone who <em>mattered?</em></h1>
+    <p class="lede reveal d2">Sort out your side, then write one honest message that you send yourself.</p>
+    <div class="actions reveal d3">
+      <a class="btn" href="chat.html">Start the chat <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="btn ghost" href="#prompt">Copy the prompt instead</a>
+    </div>
+  </div>
+  <aside class="hero-note reveal d4">
+    <strong>Already use an AI chat?</strong>
+    Copy the prompt below into it and work through the same steps there.
+  </aside>
+</section>
+
+<section class="split">
+  <div>
+    <h2>Before you write</h2>
+    <ol class="steps">
+      <li>If they blocked you or asked for no contact, don't reach out.</li>
+      <li>Name what you did, without excuses.</li>
+      <li>Send one short message. They're free to say no or not reply.</li>
+    </ol>
+  </div>
+  <div id="prompt">
+    <h2>Prompt to copy</h2>
+    <div class="card">
+      <div class="card-head"><span>Fill in the blanks, then paste it into an AI chat</span><button id="c">Copy prompt</button></div>
 <pre id="p">I want to reach out to someone I used to be close to.
 
 What we had:
@@ -21,8 +55,13 @@ What I want now:
 Loose thoughts:
 
 Don't draft a message yet. Tell me what you're hearing and where I might be assuming or making excuses, and ask me one question at a time. When we agree, help me write one short, honest message with no pressure or guilt.</pre>
-<button id="c">Copy prompt</button>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>This is not therapy or professional advice. If you might hurt yourself or someone else, in the US call or text 988, or call 911.</footer>
+</div>
 <script>
 c.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);c.textContent="Copied"}catch{c.textContent="Select the text above and copy it"}};
 </script></body></html>
