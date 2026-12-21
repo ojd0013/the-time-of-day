@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Time of Daye</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>The Time of Daye</h1>
+<p>Drifted from someone who mattered? Sort out your side, then write one honest message that you send yourself.</p>
+<p><a href="chat.html">Start the chat</a>, or copy the prompt below into an AI chat you already use.</p>
+<h2>Before you write</h2>
+<ul>
+<li>If they blocked you or asked for no contact, don't reach out.</li>
+<li>Name what you did, without excuses.</li>
+<li>Send one short message. They're free to say no or not reply.</li>
+</ul>
+<h2>Prompt to copy</h2>
+<pre id="p">I want to reach out to someone I used to be close to.
+
+What we had:
+What happened:
+Why I think I pulled away:
+Since then (any contact, did they ask me to stop or block me):
+What I want now:
+Loose thoughts:
+
+Don't draft a message yet. Tell me what you're hearing and where I might be assuming or making excuses, and ask me one question at a time. When we agree, help me write one short, honest message with no pressure or guilt.</pre>
+<button id="c">Copy prompt</button>
+<footer>This is not therapy or professional advice. If you might hurt yourself or someone else, in the US call or text 988, or call 911.</footer>
+<script>
+c.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);c.textContent="Copied"}catch{c.textContent="Select the text above and copy it"}};
+</script></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat | The Time of Daye</title><link rel="stylesheet" href="style.css"></head><body>
+<p><a href="index.html">Back to the guide</a></p>
+<h1>Tell your side</h1>
+<p><small>Privacy: what you type goes through this site's host (Netlify) to an AI provider (H Company) to create replies. This site does not save chats, but those services may keep records. Leave out names and other identifying details.</small></p>
+<label><input type="checkbox" id="adult"> I am 18 or older</label>
+<div id="log" aria-live="polite"></div>
+<form id="f"><textarea id="t" rows="5" maxlength="6000" required aria-label="Your message" placeholder="What happened, and what do you want now?"></textarea><button id="b">Send</button></form>
+<footer>This is not therapy or professional advice. If you might hurt yourself or someone else, in the US call or text 988, or call 911.</footer>
+<script>
+const history=[];
+function add(text,cls){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;log.append(d);return d}
+f.onsubmit=async(e)=>{
+  e.preventDefault();
+  if(!adult.checked){alert("Please confirm you are 18 or older.");return}
+  const text=t.value.trim();if(!text)return;
+  b.disabled=true;const mine=add(text,"user"),wait=add("Thinking...","");
+  history.push({role:"user",content:text});
+  try{
+    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
+    if(res.status===429)throw new Error("Too many messages. Wait a minute.");
+    const data=await res.json();if(!res.ok)throw new Error(data.error);
+    history.push({role:"assistant",content:data.text});wait.textContent=data.text;t.value="";
+  }catch(err){history.pop();mine.remove();wait.textContent=err.message||"Something went wrong."}
+  b.disabled=false;
+};
+</script></body></html>
